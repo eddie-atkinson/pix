@@ -7,6 +7,7 @@ function App() {
   return (
     <>
       <div className="card">
+        Hello from the world of tomorrow!
         <button
           onClick={() => {
             fetch("/api/")
