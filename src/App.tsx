@@ -10,7 +10,7 @@ function App() {
 
   if ("AmbientLightSensor" in window) {
     const sensor = new AmbientLightSensor();
-    sensor.addEventListener("reading", (event) => {
+    sensor.addEventListener("reading", () => {
       setMessage(`Illuminance: ${sensor.illuminance}`);
       console.log("Current light level:", sensor.illuminance);
     });
