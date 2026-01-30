@@ -1,31 +1,33 @@
+// Import styles of packages that you've installed.
+// All packages except `@mantine/hooks` require styles imports
+import "@mantine/core/styles.css";
+
+import { Button, MantineProvider, Stack } from "@mantine/core";
 import { useState } from "react";
-import "./App.css";
 
 function App() {
-  const [name, setName] = useState("unknown");
+  const [message, setMessage] = useState("");
+
+  if ("AmbientLightSensor" in window) {
+    const sensor = new AmbientLightSensor();
+    sensor.addEventListener("reading", (event) => {
+      setMessage(`Illuminance: ${sensor.illuminance}`);
+      console.log("Current light level:", sensor.illuminance);
+    });
+    sensor.addEventListener("error", (event) => {
+      setMessage(`Error: ${event.error.message}`);
+      console.log(event.error.name, event.error.message);
+    });
+    sensor.start();
+  }
 
   return (
-    <>
-      <div className="card">
-        Hello from the world of tomorrow!
-        <button
-          onClick={() => {
-            fetch("/api/")
-              .then((res) => res.json() as Promise<{ name: string }>)
-              .then((data) => setName(data.name));
-          }}
-          aria-label="get name"
-        >
-          Name from API is: {name}
-        </button>
-        <p>
-          Edit <code>worker/index.ts</code> to change the name
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <MantineProvider>
+      <Stack align="center" justify="center" w={window.innerWidth}>
+        <Button>Click me</Button>
+        {message}
+      </Stack>
+    </MantineProvider>
   );
 }
 
